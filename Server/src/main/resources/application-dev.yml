@@ -1,0 +1,57 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ai_prompt_tool?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: password
+
+# MyBatis-Plus Configuration
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+# Sa-Token Configuration
+sa-token:
+  token-name: Authorization
+  timeout: 2592000  # token有效期，单位秒，30天
+  active-timeout: -1  # token最低活跃频率，-1表示不限制（永不过期）
+  is-concurrent: true  # 是否允许同一账号并发登录
+  is-share: true  # 在多人登录同一账号时，是否共用一个token
+  token-style: uuid  # token风格
+  is-log: false  # 是否输出操作日志
+  is-print: false  # 是否打印Banner
+  # 如果需要分布式部署，请配置Redis
+  # is-read-cookie: false
+  # is-read-header: true
+
+# AI Model Configuration
+ai:
+  model:
+    base-url: https://api-inference.modelscope.cn
+    api-key: Your API Key
+    model-name: Qwen/Qwen3-Next-80B-A3B-Instruct
+    max-tokens: 2048
+    temperature: 0.8
+    top-p: 0.9
+
+# GitHub API Configuration
+github:
+  api:
+    base-url: https://api.github.com
+    per-page: 100
+
+# File Upload Configuration
+file:
+  upload:
+    path: R:\Code_Repository\AIPrompt_Tool\upload_img
+    max-size: 20971520 # 20MB
+    allowed-types: image/jpeg,image/png,image/gif,image/webp
+
